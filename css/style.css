@@ -441,3 +441,6 @@ body.lite .creds,body.lite .creds li{border-color:rgba(244,244,239,.2)}
 .stage .frame.app img{height:100%;width:auto}
 .toy:has(.stage){grid-template-columns:minmax(0,1fr);place-content:start center;align-content:center}
 .works .toy .stage .shotbtn{display:block;padding:0 !important;grid-template-columns:none;width:100%;cursor:zoom-in}
+.nav-actions{display:flex;align-items:center;gap:24px;justify-self:end}
+.nav-actions .contactlink{white-space:nowrap}
+@media(max-width:820px){.nav-actions{gap:14px}}
