@@ -1,7 +1,6 @@
 const PHOTO_SRC="";
 const ABOUT_PHOTOS=["",""];
-const RESUME_URL="";
-const $=(s,r=document)=>r.querySelector(s);
+const RESUME_URL="images/Amilia Tanajura - Resume.pdf";const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const el=(tag,props={},...kids)=>{const n=document.createElement(tag);for(const k in props){k in n?n[k]=props[k]:n.setAttribute(k,props[k])}n.append(...kids);return n};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -22,17 +21,17 @@ const projects=[
 const projectStacks=[[["Languages", "PHP, JavaScript, HTML, CSS"], ["Backend", "Laravel 13"], ["Database", "MySQL (Railway)"], ["Mobile", "React Native with Expo"]], [["Languages", "PHP, HTML, CSS, JavaScript"], ["Backend", "CodeIgniter 4"], ["Database", "MySQL"], ["Tools", "Tailwind CSS, Docker, Nginx"]], [["Languages", "HTML, CSS, JavaScript"], ["Backend", "None (front-end prototype)"]]];
 
 const CREDLY_LINKS={
- 'Cisco Certified Support Technician Cybersecurity (CCST Cybersecurity)': '',
- 'Network Security Support Technician': '',
- 'CyberOps Associate': '',
- 'PMI Project Management Ready™': '',
- 'DevNet Associate': '',
- 'Linux Essentials': '',
- 'CCNA: Enterprise Networking, Security, and Automation': '',
- 'CCNA: Switching, Routing, and Wireless Essentials': '',
- 'IT Specialist: Python': '',
- 'Cisco Certified Support Technician Networking (CCST Networking)': '',
- 'CCNA: Introduction to Networks': ''
+ 'Cisco Certified Support Technician Cybersecurity (CCST Cybersecurity)': 'https://www.credly.com/badges/4bbdb0cd-96ff-48c6-944c-3862f9fe01ae',
+ 'Network Security Support Technician': 'https://www.credly.com/badges/d2257e3e-8a9e-4de5-89cd-376540f29941',
+ 'CyberOps Associate': 'https://www.credly.com/badges/3f267252-4922-4e68-abe5-83f5aeb97b48',
+ 'PMI Project Management Ready™': 'https://www.credly.com/badges/ffe7370b-dfc8-45c0-9fb0-8d16839252dc',
+ 'DevNet Associate': 'https://www.credly.com/badges/be93b346-b5a0-47a4-943b-e91abf5f6928',
+ 'Linux Essentials': 'https://www.credly.com/badges/99483ed9-96eb-4a2f-8583-4aa5a060c138',
+ 'CCNA: Enterprise Networking, Security, and Automation': 'https://www.credly.com/badges/4e7a5d16-1ccc-407f-8135-fdc5af8bbf42',
+ 'CCNA: Switching, Routing, and Wireless Essentials': 'https://www.credly.com/badges/6c7e2979-32d2-4b31-819c-68b02472edb0',
+ 'IT Specialist: Python': 'https://www.credly.com/badges/d4d65dca-fe05-4101-8e23-decf15722917',
+ 'Cisco Certified Support Technician Networking (CCST Networking)': 'https://www.credly.com/badges/fd991e00-8720-4ea9-ac3f-d24db2f5f9f1',
+ 'CCNA: Introduction to Networks': 'https://www.credly.com/badges/6c67747a-89b3-479d-bc51-23f75e287cfe'
 };
 
 const CERT_INFO={
