@@ -251,10 +251,13 @@ function openResume(){
   const dl=$('#rDownload');dl.href=url;dl.setAttribute('download','Amilia Tanajura - Resume'+(url.match(/\.[a-z0-9]+$/i)||[''])[0]);
   resumeModal.showModal();
 }
-resumeBtn.addEventListener('click',openResume);
-$('#rClose').onclick=()=>resumeModal.close();
-resumeModal.addEventListener('click',e=>{if(e.target===resumeModal)resumeModal.close()});
-resumeModal.addEventListener('close',()=>rBody.replaceChildren());
+// null-safe: if an older index.html is used, the rest of the page must still work
+if(resumeBtn&&resumeModal&&rBody){
+  resumeBtn.addEventListener('click',openResume);
+  const rc=$('#rClose');if(rc)rc.onclick=()=>resumeModal.close();
+  resumeModal.addEventListener('click',e=>{if(e.target===resumeModal)resumeModal.close()});
+  resumeModal.addEventListener('close',()=>rBody.replaceChildren());
+}
 $$('.copy').forEach(b=>b.onclick=()=>{
   const t=b.previousElementSibling.textContent;
   const done=()=>{b.textContent='Copied';say('Copied to clipboard');setTimeout(()=>b.textContent='Copy',1600)};
