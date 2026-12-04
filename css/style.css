@@ -430,3 +430,10 @@ body.lite .creds,body.lite .creds li{border-color:rgba(244,244,239,.2)}
 .shotview img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 140px);object-fit:contain}
 @media(max-width:700px){.shots{grid-template-columns:minmax(0,1fr) 36%}}
 @media(max-width:560px){.shots{grid-template-columns:minmax(0,1fr)}.shotfig.app{width:min(60%,240px);justify-self:center}}
+.stage{width:100%;display:grid;justify-items:center}
+.stage .shotfig{width:100%}
+.stage .shotfig[hidden]{display:none}
+.stage .shotfig figcaption{display:none}
+.stage .shotfig.app{width:min(210px,70%)}
+.toy:has(.stage){grid-template-columns:minmax(0,1fr);place-content:start center;align-content:center}
+.works .toy .stage .shotbtn{display:block;padding:0 !important;grid-template-columns:none;width:100%;cursor:zoom-in}

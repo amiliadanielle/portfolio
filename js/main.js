@@ -12,11 +12,13 @@ const root=document.documentElement;
 const toast=$('#toast');
 const say=m=>{toast.textContent=m;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2400)};
 
-const projects=[
- {name:'DormEase',role:'Web Developer',url:'https://github.com/9rzaaa/DormEase.git',site:'https://srbdormease.com',text:'A web and mobile dormitory management system. It was built as our thesis project and as a functional system for Sanctissimo Rosario Ladies Dormitory in Sampaloc, Manila.',shots:[
+const dormShots=[
   {kind:'web',src:'images/dormease-web.png',label:'Website',host:'srbdormease.com',alt:'DormEase website home page for Sanctissimo Rosario Ladies Dormitory, with the headline "Your home away from home" and a photo of the dormitory entrance.'},
-  {kind:'app',src:'images/dormease-app.jpg',label:'Mobile app',alt:'DormEase mobile app home screen showing a resident greeting, current bill, pending requests, emergency hotlines and quick actions for maintenance, emergency report, water bill and visitor registration.'}
- ]},
+  {kind:'app',src:'images/dormease-app.png',label:'Mobile app',alt:'DormEase mobile app home screen showing a resident greeting, current bill, pending requests, emergency hotlines and quick actions for maintenance, emergency report, water bill and visitor registration.'}
+];
+
+const projects=[
+ {name:'DormEase',role:'Web Developer',url:'https://github.com/9rzaaa/DormEase.git',site:'https://srbdormease.com',text:'A web and mobile dormitory management system. It was built as our thesis project and as a functional system for Sanctissimo Rosario Ladies Dormitory in Sampaloc, Manila.',},
  {name:'Camp Flog Gnaw',role:'Full-Stack Developer',url:'https://github.com/amiliadanielle/CI4-Camp-Flog-Gnaw.git',text:'A demo storefront and content hub inspired by the Camp Flog Gnaw festival, where fans can explore event details and browse limited merch drops.'},
  {name:'Joy Bus',role:'Front-End Developer',url:'https://github.com/amiliadanielle/AWD-Seatwork-1-5-TA-25.git',text:'A front-end prototype of an online bus ticketing system with seat reservation and simulated payment.'}
 ];
@@ -140,9 +142,11 @@ for(let i=0;i<12;i++)$('#reel').append(el('div',{},el('img',{src:STRIP_PHOTO,alt
 const worksEl=$('#works');
 const note=()=>el('small',{},'A playful sketch made for this portfolio, not the project itself.');
 const toys=[
-  ()=>{const dev=el('div',{className:'device'},...Array.from({length:12},()=>el('i')));const seg=el('div',{className:'seg'});
-    ['Web','Mobile'].forEach((n,i)=>{const b=el('button',{type:'button',onclick:()=>{dev.classList.toggle('phone',i===1);[...seg.children].forEach((c,j)=>c.setAttribute('aria-pressed',String(i===j)))}},n);b.setAttribute('aria-pressed',String(i===0));seg.append(b)});
-    return [seg,dev,note()]},
+  ()=>{const figs=dormShots.map(shotFig);const stage=el('div',{className:'stage'},...figs);const seg=el('div',{className:'seg'});
+    const show=i=>{figs.forEach((f,j)=>{f.hidden=i!==j});[...seg.children].forEach((c,j)=>c.setAttribute('aria-pressed',String(i===j)))};
+    ['Web','Mobile'].forEach((n,i)=>seg.append(el('button',{type:'button',onclick:()=>show(i)},n)));
+    show(0);
+    return [seg,stage]},
   ()=>{const title=el('b',{},'Event details'),sub=el('span',{className:'mono'},'Tap to flip');
     const t=el('button',{type:'button',className:'ticket',onclick:()=>{const f=t.classList.toggle('flip');title.textContent=f?'Limited merch drops':'Event details'}},title,sub);
     return [t,note()]},
