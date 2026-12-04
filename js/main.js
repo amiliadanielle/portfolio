@@ -197,26 +197,30 @@ const sealText=org=>{
 };
 const shortName=n=>n.replace(/^Cisco Certified Support Technician /,'CCST ').replace(/^CCNA: /,'CCNA · ');
 function fillCert(i){
+  // null-safe: works with both the old and the new pop-up markup in index.html
+  const T=(sel,v)=>{const n=$(sel);if(n)n.textContent=v;return n};
+  const H=(sel,hide)=>{const n=$(sel);if(n)n.hidden=hide};
   current=(i+certs.length)%certs.length;
   const c=certs[current],prev=certs[(current-1+certs.length)%certs.length],next=certs[(current+1)%certs.length];
-  $('#mCount').textContent=String(current+1).padStart(2,'0')+' / '+String(certs.length).padStart(2,'0');
-  $('#mName').textContent=c.name;
-  $('#mOrg').textContent=c.org||'Certification';
-  $('#mSeal').textContent=sealText(c.org);
-  $('#mYear').textContent=yearOf(c);
+  T('#mCount',String(current+1).padStart(2,'0')+' / '+String(certs.length).padStart(2,'0'));
+  T('#mName',c.name);
+  T('#mOrg',c.org||'Certification');
+  T('#mSeal',sealText(c.org));
+  T('#mYear',yearOf(c));
   const info=CERT_INFO[c.name]||['',[]],about=c.about||info[0];
-  $('#mAbout').textContent=about;$('#mAbout').hidden=!about;
+  T('#mAbout',about);H('#mAbout',!about);
   const facts=[['Issued',c.date],['Expires',c.expires],['Credential ID',c.id]].filter(f=>f[1]);
-  $('#mFacts').replaceChildren(...facts.map(([k,v])=>el('div',{},el('dt',{className:'mono'},k),el('dd',{},v))));
-  $('#mFacts').hidden=!facts.length;
+  const fe=$('#mFacts');if(fe){fe.replaceChildren(...facts.map(([k,v])=>el('div',{},el('dt',{className:'mono'},k),el('dd',{},v))));fe.hidden=!facts.length}
   const skills=c.skills.length?c.skills:info[1];
-  $('#mSkills').replaceChildren(...skills.map(s=>el('span',{className:'pill mono'},s)));
-  $('#mSkillsWrap').hidden=!skills.length;
-  $('#mPrevName').textContent=shortName(prev.name);$('#mNextName').textContent=shortName(next.name);
+  const se=$('#mSkills');if(se)se.replaceChildren(...skills.map(s=>el('span',{className:'pill mono'},s)));
+  H('#mSkillsWrap',!skills.length);
+  T('#mPrevName',shortName(prev.name));T('#mNextName',shortName(next.name));
   const v=$('#mVerify'),url=(CREDLY_LINKS[c.name]||c.url).trim(),ok=/^https:\/\//.test(url);
-  if(ok){v.href=url;v.removeAttribute('aria-disabled');v.textContent='Verify with Credly ↗'}
-  else{v.removeAttribute('href');v.setAttribute('aria-disabled','true');v.textContent='Credly link not added yet'}
-  const body=$('#mBody');body.classList.remove('swap');void body.offsetWidth;body.classList.add('swap');
+  if(v){
+    if(ok){v.href=url;v.removeAttribute('aria-disabled');v.textContent='Verify with Credly ↗'}
+    else{v.removeAttribute('href');v.setAttribute('aria-disabled','true');v.textContent='Credly link not added yet'}
+  }
+  const body=$('#mBody');if(body){body.classList.remove('swap');void body.offsetWidth;body.classList.add('swap')}
 }
 const drawCerts=yr=>{
   $$('.yr').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.y===yr)));
