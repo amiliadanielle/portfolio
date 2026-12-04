@@ -411,11 +411,4 @@ body.lite .creds,body.lite .creds li{border-color:rgba(244,244,239,.2)}
 .cskills{display:grid;gap:10px}
 .cverify{justify-self:start}
 .cverify[aria-disabled="true"]{opacity:.5;pointer-events:none}
-.cert .mnav{gap:10px}
-.cert .mnav button{width:auto;height:auto;min-width:0;border-radius:99px;padding:9px 16px;display:flex;align-items:center;gap:10px;font-size:1rem}
-.cert .mnav button .nm{font-size:.68rem;max-width:12em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);transition:color .2s}
-.cert .mnav button:hover .nm{color:inherit}
-@media(max-width:640px){
-  .cert .mnav button .nm{display:none}
-  .cert .mnav{justify-content:space-between}
-}
+.cbadge,.mnav{display:none!important}

@@ -201,7 +201,7 @@ function fillCert(i){
   const T=(sel,v)=>{const n=$(sel);if(n)n.textContent=v;return n};
   const H=(sel,hide)=>{const n=$(sel);if(n)n.hidden=hide};
   current=(i+certs.length)%certs.length;
-  const c=certs[current],prev=certs[(current-1+certs.length)%certs.length],next=certs[(current+1)%certs.length];
+  const c=certs[current];
   T('#mCount',String(current+1).padStart(2,'0')+' / '+String(certs.length).padStart(2,'0'));
   T('#mName',c.name);
   T('#mOrg',c.org||'Certification');
@@ -214,7 +214,6 @@ function fillCert(i){
   const skills=c.skills.length?c.skills:info[1];
   const se=$('#mSkills');if(se)se.replaceChildren(...skills.map(s=>el('span',{className:'pill mono'},s)));
   H('#mSkillsWrap',!skills.length);
-  T('#mPrevName',shortName(prev.name));T('#mNextName',shortName(next.name));
   const v=$('#mVerify'),url=(CREDLY_LINKS[c.name]||c.url).trim(),ok=/^https:\/\//.test(url);
   if(v){
     if(ok){v.href=url;v.removeAttribute('aria-disabled');v.textContent='Verify with Credly ↗'}
@@ -239,10 +238,7 @@ const drawCerts=yr=>{
 });
 drawCerts('all');
 $('#mClose').onclick=()=>modal.close();
-$('#mPrev').onclick=()=>fillCert(current-1);
-$('#mNext').onclick=()=>fillCert(current+1);
 modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
-modal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')fillCert(current+1);if(e.key==='ArrowLeft')fillCert(current-1)});
 
 const resumeBtn=$('#resume'),resumeModal=$('#resumeModal'),rBody=$('#rBody');
 function openResume(){
