@@ -1,0 +1,314 @@
+const PHOTO_SRC="";
+const ABOUT_PHOTOS=["",""];
+const RESUME_URL="";
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const el=(tag,props={},...kids)=>{const n=document.createElement(tag);for(const k in props){k in n?n[k]=props[k]:n.setAttribute(k,props[k])}n.append(...kids);return n};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const root=document.documentElement;
+const toast=$('#toast');
+const say=m=>{toast.textContent=m;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2400)};
+
+const projects=[
+ {name:'DormEase',role:'Web Developer',url:'https://github.com/9rzaaa/DormEase.git',text:'A web and mobile dormitory management system. It was built as our thesis project and as a functional system for Sanctissimo Rosario Ladies Dormitory in Sampaloc, Manila.'},
+ {name:'Camp Flog Gnaw',role:'Full-Stack Developer',url:'https://github.com/amiliadanielle/CI4-Camp-Flog-Gnaw.git',text:'A demo storefront and content hub inspired by the Camp Flog Gnaw festival, where fans can explore event details and browse limited merch drops.'},
+ {name:'Joy Bus',role:'Front-End Developer',url:'https://github.com/amiliadanielle/AWD-Seatwork-1-5-TA-25.git',text:'A front-end prototype of an online bus ticketing system with seat reservation and simulated payment.'}
+];
+
+
+const projectStacks=[[["Languages", "PHP, JavaScript, HTML, CSS"], ["Backend", "Laravel 13"], ["Database", "MySQL (Railway)"], ["Mobile", "React Native with Expo"]], [["Languages", "PHP, HTML, CSS, JavaScript"], ["Backend", "CodeIgniter 4"], ["Database", "MySQL"], ["Tools", "Tailwind CSS, Docker, Nginx"]], [["Languages", "HTML, CSS, JavaScript"], ["Backend", "None (front-end prototype)"]]];
+
+const CREDLY_LINKS={
+ 'Cisco Certified Support Technician Cybersecurity (CCST Cybersecurity)': '',
+ 'Network Security Support Technician': '',
+ 'CyberOps Associate': '',
+ 'PMI Project Management Ready™': '',
+ 'DevNet Associate': '',
+ 'Linux Essentials': '',
+ 'CCNA: Enterprise Networking, Security, and Automation': '',
+ 'CCNA: Switching, Routing, and Wireless Essentials': '',
+ 'IT Specialist: Python': '',
+ 'Cisco Certified Support Technician Networking (CCST Networking)': '',
+ 'CCNA: Introduction to Networks': ''
+};
+
+const CERT_INFO={
+ 'Cisco Certified Support Technician Cybersecurity (CCST Cybersecurity)': ["Entry-level certification covering cybersecurity fundamentals.", ["Security principles", "Network security", "Endpoint security", "Risk management", "Incident handling"]],
+ 'Network Security Support Technician': ["Credential focused on supporting and protecting networks.", ["Network security", "Threats and vulnerabilities", "Access control", "Firewalls"]],
+ 'CyberOps Associate': ["Covers monitoring, detecting and responding to security threats in a security operations center.", ["Security monitoring", "Intrusion analysis", "Incident response"]],
+ 'PMI Project Management Ready™': ["Entry-level certification in project management fundamentals.", ["Project basics", "Predictive methods", "Agile", "Business analysis"]],
+ 'DevNet Associate': ["Covers software development and automation for networks and applications.", ["APIs", "Python", "Network automation", "Application security"]],
+ 'Linux Essentials': ["Covers the fundamentals of the Linux operating system and open source.", ["Command line", "File system", "Permissions", "Open source"]],
+ 'CCNA: Enterprise Networking, Security, and Automation': ["Third CCNA course, on enterprise network design, security and automation.", ["OSPF", "ACLs", "NAT", "WAN", "Automation"]],
+ 'CCNA: Switching, Routing, and Wireless Essentials': ["Second CCNA course, on switching, routing and wireless networks.", ["VLANs", "Inter-VLAN routing", "STP", "EtherChannel", "WLAN"]],
+ 'IT Specialist: Python': ["Certifies foundational Python programming skills.", ["Data types", "Control flow", "Functions", "Error handling"]],
+ 'Cisco Certified Support Technician Networking (CCST Networking)': ["Entry-level certification covering networking fundamentals.", ["Networking concepts", "IP addressing", "Cabling", "Troubleshooting"]],
+ 'CCNA: Introduction to Networks': ["First CCNA course, on the basics of how networks work.", ["OSI and TCP/IP", "Ethernet", "IPv4 and IPv6", "Subnetting"]]
+};
+
+const cert=(name,date,org='',expires='',id='',url='',about='',skills=[])=>({name,date,org,expires,id,url,about,skills});
+const certs=[
+ cert('Cisco Certified Support Technician Cybersecurity (CCST Cybersecurity)','November 27, 2026','Cisco'),
+ cert('Network Security Support Technician','November 26, 2026'),
+ cert('CyberOps Associate','November 25, 2026','Cisco'),
+ cert('PMI Project Management Ready™','March 16, 2026','Project Management Institute (PMI)'),
+ cert('DevNet Associate','March 16, 2026','Cisco'),
+ cert('Linux Essentials','December 16, 2025'),
+ cert('CCNA: Enterprise Networking, Security, and Automation','December 16, 2025','Cisco'),
+ cert('CCNA: Switching, Routing, and Wireless Essentials','March 26, 2025','Cisco'),
+ cert('IT Specialist: Python','February 12, 2025','Certiport'),
+ cert('Cisco Certified Support Technician Networking (CCST Networking)','February 10, 2025','Cisco','Lifetime'),
+ cert('CCNA: Introduction to Networks','November 21, 2024','Cisco')
+];
+
+const pre=$('#pre'),cnt=$('#cnt'),t0=performance.now(),dur=calm?1:1600;
+(function tick(t){
+  const k=clamp((t-t0)/dur);
+  cnt.textContent=String(Math.round(100*(1-Math.pow(1-k,2)))).padStart(2,'0');
+  if(k<1)requestAnimationFrame(tick);
+  else setTimeout(()=>{pre.classList.add('done');document.body.classList.add('go')},250);
+})(t0);
+
+$$('[data-split]').forEach(h=>{
+  const t=h.textContent;h.textContent='';
+  t.split(' ').forEach(word=>{const w=el('span',{className:'w'});[...word].forEach(c=>w.append(el('span',{},c)));h.append(w)});
+});
+const hio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');hio.unobserve(e.target)}}),{threshold:.5});
+$$('[data-split]').forEach(h=>hio.observe(h));
+
+const fmt=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Manila'});
+const clock=()=>{const t=fmt.format(new Date());$('#clock').textContent=t;$('#clock2').textContent=t};
+clock();setInterval(clock,15000);
+
+function makeSlot(zone,key,mark,alt,built){
+  const img=el('img',{alt,hidden:true});
+  const pick=el('button',{type:'button',className:'btn sm'},'Add photo');
+  const hint=el('span',{className:'hint mono'},'or drop an image here');
+  const ph=el('div',{className:'ph'},el('b',{},mark),pick,hint);
+  const change=el('button',{type:'button',className:'btn sm'},'Change');
+  const remove=el('button',{type:'button',className:'btn sm'},'Remove');
+  const tools=el('div',{className:'tools',hidden:true},change,remove);
+  const file=el('input',{type:'file',accept:'image/*',hidden:true});
+  zone.append(img,ph,tools,file);
+  const show=src=>{img.hidden=!src;ph.hidden=!!src;tools.hidden=!src||!!built;if(src)img.src=src;else img.removeAttribute('src')};
+  const fail=()=>{hint.textContent='That file didn’t open. Try a JPG or PNG.'};
+  const load=f=>{
+    if(!f)return;
+    if(!f.type.startsWith('image/'))return fail();
+    const rd=new FileReader();
+    rd.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1100/Math.max(i.width,i.height)),c=el('canvas',{width:Math.round(i.width*k),height:Math.round(i.height*k)});c.getContext('2d').drawImage(i,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',.87);show(d);store.set(key,d)};i.onerror=fail;i.src=rd.result};
+    rd.readAsDataURL(f);
+  };
+  pick.onclick=change.onclick=()=>file.click();
+  file.onchange=()=>{load(file.files[0]);file.value=''};
+  remove.onclick=()=>{store.del(key);show('')};
+  if(!built){
+    ['dragover','dragenter'].forEach(t=>zone.addEventListener(t,e=>{e.preventDefault();zone.classList.add('drag')}));
+    zone.addEventListener('dragleave',()=>zone.classList.remove('drag'));
+    zone.addEventListener('drop',e=>{e.preventDefault();zone.classList.remove('drag');load(e.dataTransfer.files[0])});
+  }
+  show(built||store.get(key));
+}
+
+const STRIP_PHOTO="images/photo-strip.jpg";
+for(let i=0;i<12;i++)$('#reel').append(el('div',{},el('img',{src:STRIP_PHOTO,alt:''})));
+
+(()=>{
+  const c=document.createElement('canvas'),x=c.getContext('2d'),o=document.createElement('canvas'),ox=o.getContext('2d'),p=document.createElement('canvas'),pc=p.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a);
+  c.id='bgfx';c.setAttribute('aria-hidden','true');document.body.append(c);
+  let w,h,tw,th,img,buf,pat,next=0,ph=0;
+  p.width=8;p.height=1;
+  [[.012,255],[.006,255],[0,0],[.012,0],[.016,0],[.01,0],[0,0],[.006,255]].forEach((k,i)=>{pc.fillStyle='rgba('+k[1]+','+k[1]+','+k[1]+','+k[0]+')';pc.fillRect(i,0,1,1)});
+  function draw(){
+    for(let i=0;i<buf.length;i++){const s=(Math.random()-.5)*2,v=s>0?255:0,a=Math.abs(s)*5|0;buf[i]=a<<24|v<<16|v<<8|v}
+    ox.putImageData(img,0,0);
+    x.clearRect(0,0,w,h);x.imageSmoothingEnabled=true;x.drawImage(o,0,0,w,h);
+    if(Math.random()<.3)ph=R(0,8);
+    x.save();x.globalAlpha=R(.6,1);x.translate(ph,0);x.fillStyle=pat;x.fillRect(-8,0,w+16,h);x.restore();
+  }
+  function size(){w=innerWidth;h=innerHeight;c.width=w;c.height=h;pat=x.createPattern(p,'repeat');tw=Math.ceil(w/6);th=Math.ceil(h/18);o.width=tw;o.height=th;img=ox.createImageData(tw,th);buf=new Uint32Array(img.data.buffer);draw()}
+  new ResizeObserver(size).observe(document.documentElement);
+  if(!calm)(function loop(t){if(buf&&!document.hidden&&t>next){next=t+R(60,350);draw()}requestAnimationFrame(loop)})(0);
+})();
+
+const worksEl=$('#works');
+const note=()=>el('small',{},'A playful sketch made for this portfolio, not the project itself.');
+const toys=[
+  ()=>{const dev=el('div',{className:'device'},...Array.from({length:12},()=>el('i')));const seg=el('div',{className:'seg'});
+    ['Web','Mobile'].forEach((n,i)=>{const b=el('button',{type:'button',onclick:()=>{dev.classList.toggle('phone',i===1);[...seg.children].forEach((c,j)=>c.setAttribute('aria-pressed',String(i===j)))}},n);b.setAttribute('aria-pressed',String(i===0));seg.append(b)});
+    return [seg,dev,note()]},
+  ()=>{const title=el('b',{},'Event details'),sub=el('span',{className:'mono'},'Tap to flip');
+    const t=el('button',{type:'button',className:'ticket',onclick:()=>{const f=t.classList.toggle('flip');title.textContent=f?'Limited merch drops':'Event details'}},title,sub);
+    return [t,note()]},
+  ()=>{const out=el('p',{className:'mono',style:'margin:0'},'Pick your seats'),bus=el('div',{className:'bus'}),picked=new Set(),taken=[2,7,8,13];
+    for(let i=0;i<16;i++){const id=(Math.floor(i/4)+1)+'ABCD'[i%4];
+      const b=el('button',{type:'button',className:'seat',disabled:taken.includes(i),onclick:()=>{picked.has(id)?picked.delete(id):picked.add(id);b.setAttribute('aria-pressed',String(picked.has(id)));out.textContent=picked.size?'Selected: '+[...picked].sort().join(', '):'Pick your seats'}},id);
+      b.setAttribute('aria-pressed','false');if(i%4===2)b.style.gridColumn='4';bus.append(b)}
+    return [bus,out,note()]}
+];
+const openProject=i=>$$('li',worksEl).forEach((li,j)=>{
+  const on=i===j;li.classList.toggle('open',on);
+  $('.wbtn',li).setAttribute('aria-expanded',String(on));$('.panel',li).inert=!on;
+});
+projects.forEach((p,i)=>{
+  const b=el('button',{type:'button',className:'wbtn'},el('span',{className:'n'},String(i+1).padStart(3,'0')),el('span',{className:'t'},p.name.toLowerCase()),el('span',{className:'r'},p.role.toLowerCase()),el('span',{className:'x','aria-hidden':'true'},'+'));
+  b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','proj'+i);
+  const info=el('div',{className:'info'},el('p',{className:'ptext'},p.text),
+    el('dl',{className:'stackinfo'},...projectStacks[i].map(([k,v])=>el('div',{},el('dt',{},k.toLowerCase()),el('dd',{},v)))),
+    el('a',{className:'btn',href:p.url,target:'_blank',rel:'noopener'},'view repository ↗'));
+  const panel=el('div',{className:'panel',id:'proj'+i},el('div',{className:'clip'},el('div',{className:'detail'},info,el('div',{className:'toy'},...toys[i]()))));
+  panel.inert=true;
+  const li=el('li',{className:'rv'},b,panel);
+  b.onclick=()=>{
+    const was=li.classList.contains('open');openProject(was?-1:i);
+    if(!was)setTimeout(()=>li.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'}),calm?0:520);
+  };
+  worksEl.append(li);
+});
+
+const iconKeys=['all','fe','be','lang','tools','office'];
+const allItems=stack.flatMap(g=>g[2]);
+const cats=[['All tools',allItems],...stack.map(([t,pr,it])=>[t,it])];
+const showCat=k=>{
+  $$('.cat').forEach((b,n)=>b.setAttribute('aria-selected',String(n===k)));
+  $('#tiles').replaceChildren(...cats[k][1].map(([name,svg],n)=>{const mark=el('i');mark.innerHTML=svg;const t=el('div',{className:'tile'},mark,el('span',{},name));t.style.animationDelay=(n*28)+'ms';return t}));
+};
+cats.forEach(([title,items],k)=>{
+  const ic=el('i');ic.innerHTML=catIcons[iconKeys[k]];
+  const b=el('button',{className:'cat',type:'button',role:'tab'},ic,el('span',{},title),el('em',{},String(items.length)));
+  b.onclick=()=>showCat(k);
+  $('#cats').append(el('li',{},b));
+});
+showCat(0);
+
+const credEl=$('#creds'),modal=$('#modal');
+let current=0;
+const yearOf=c=>c.date.slice(-4);
+function fillCert(i){
+  current=(i+certs.length)%certs.length;
+  const c=certs[current];
+  $('#mCount').textContent=String(current+1).padStart(2,'0')+' / '+String(certs.length).padStart(2,'0');
+  $('#mName').textContent=c.name;
+  $('#mOrg').textContent=c.org||'Certification';
+  const info=CERT_INFO[c.name]||['',[]],about=c.about||info[0];
+  $('#mAbout').textContent=about;$('#mAbout').hidden=!about;
+  const facts=[['Issued',c.date],['Expires',c.expires],['Credential ID',c.id]].filter(f=>f[1]);
+  $('#mFacts').replaceChildren(...facts.map(([k,v])=>el('div',{},el('dt',{className:'mono'},k),el('dd',{},v))));
+  $('#mSkills').replaceChildren(...(c.skills.length?c.skills:info[1]).map(s=>el('span',{className:'pill mono'},s)));
+  const v=$('#mVerify'),url=(CREDLY_LINKS[c.name]||c.url).trim(),ok=/^https:\/\//.test(url);
+  if(ok){v.href=url;v.removeAttribute('aria-disabled');v.textContent='Verify with Credly ↗'}
+  else{v.removeAttribute('href');v.setAttribute('aria-disabled','true');v.textContent='Credly link not added yet'}
+  const body=$('#mBody');body.classList.remove('swap');void body.offsetWidth;body.classList.add('swap');
+}
+const drawCerts=yr=>{
+  $$('.yr').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.y===yr)));
+  credEl.replaceChildren();let n=0;
+  certs.forEach((c,i)=>{
+    if(yr!=='all'&&yearOf(c)!==yr)return;
+    const b=el('button',{type:'button',onclick:()=>{fillCert(i);modal.showModal()}},el('span',{className:'n mono'},String(i+1).padStart(3,'0')),el('span',{className:'d mono'},c.date),el('span',{className:'nm'},c.name),el('span',{className:'mono'},'view ↗'));
+    b.style.animationDelay=(n++*40)+'ms';b.setAttribute('aria-haspopup','dialog');
+    credEl.append(el('li',{},b));
+  });
+};
+['all',...new Set(certs.map(yearOf))].forEach(y=>{
+  const cnt=y==='all'?certs.length:certs.filter(c=>yearOf(c)===y).length;
+  const b=el('button',{type:'button',className:'yr',onclick:()=>drawCerts(y),title:cnt+' certifications'},y==='all'?'all':y);
+  b.dataset.y=y;$('#yrs').append(b);
+});
+drawCerts('all');
+$('#mClose').onclick=()=>modal.close();
+$('#mPrev').onclick=()=>fillCert(current-1);
+$('#mNext').onclick=()=>fillCert(current+1);
+modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+modal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')fillCert(current+1);if(e.key==='ArrowLeft')fillCert(current-1)});
+
+const resumeBtn=$('#resume');
+if(RESUME_URL.trim())resumeBtn.href=RESUME_URL.trim();
+else resumeBtn.addEventListener('click',e=>{e.preventDefault();say('Resume link not added yet')});
+$$('.copy').forEach(b=>b.onclick=()=>{
+  const t=b.previousElementSibling.textContent;
+  const done=()=>{b.textContent='Copied';say('Copied to clipboard');setTimeout(()=>b.textContent='Copy',1600)};
+  navigator.clipboard?navigator.clipboard.writeText(t).then(done,()=>say(t)):say(t);
+});
+const greet=$('#greet'),hello=['Hello.','Kumusta.','Hola.','Bonjour.'];
+let gi=0;
+setInterval(()=>{greet.style.opacity=0;setTimeout(()=>{gi=(gi+1)%hello.length;greet.textContent=hello[gi];greet.style.opacity=1},250)},2000);
+greet.style.transition='opacity .25s';
+
+const hero=$('.hero'),stick=$('#stick'),tl=$('#tl'),prints=$('#prints'),ch=$('#ch'),toTop=$('#toTop');
+const through=n=>{const r=n.getBoundingClientRect();return clamp((innerHeight-r.top)/(innerHeight+r.height))};
+const stps=$$('.stp'),navA=$$('nav ul a'),secs=$$('section[id]');
+let queued=false;
+function onScroll(){
+  const max=root.scrollHeight-innerHeight,p=max>0?scrollY/max:0;
+  root.style.setProperty('--sp',p.toFixed(4));
+  root.style.setProperty('--hp',clamp(scrollY/(hero.offsetHeight*.85)).toFixed(3));
+  document.body.classList.toggle('past',scrollY>hero.offsetHeight-80);
+  document.body.classList.toggle('lite',$('#stack').getBoundingClientRect().top<innerHeight*.5);
+  prints.style.setProperty('--p',through(prints).toFixed(3));
+  const r=tl.getBoundingClientRect();
+  tl.style.setProperty('--p',clamp((innerHeight*.7-r.top)/r.height).toFixed(3));
+  stps.forEach(s=>s.classList.toggle('in',s.getBoundingClientRect().top<innerHeight*.72));
+  const cr=ch.getBoundingClientRect(),q=clamp(1-(cr.top+cr.height/2)/innerHeight);
+  ch.style.setProperty('--cs',(Math.max(0,1-q*1.7)*innerWidth*.07).toFixed(1));
+  let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});
+  navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+  $('#hp').textContent=String(Math.round(p*100)).padStart(3,'0');
+  $('#hs').textContent=cur||'top';
+  toTop.classList.toggle('show',scrollY>700);
+  queued=false;
+}
+addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',onScroll);
+onScroll();
+toTop.onclick=()=>scrollTo({top:0,behavior:calm?'auto':'smooth'});
+
+document.addEventListener('pointermove',e=>{
+  if(!fine)return;
+  const b=e.target.closest('.btn');
+  if(b){const r=b.getBoundingClientRect();b.style.setProperty('--bx',((e.clientX-r.left-r.width/2)*.16)+'px');b.style.setProperty('--by',((e.clientY-r.top-r.height/2)*.28)+'px')}
+  const t=e.target.closest('.tile');
+  if(t&&!calm){const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform='perspective(700px) rotateX('+(-y*12)+'deg) rotateY('+(x*14)+'deg) translateY(-4px)'}
+});
+document.addEventListener('pointerout',e=>{
+  const b=e.target.closest&&e.target.closest('.btn');
+  if(b&&!b.contains(e.relatedTarget)){b.style.removeProperty('--bx');b.style.removeProperty('--by')}
+  const t=e.target.closest&&e.target.closest('.tile');
+  if(t&&!t.contains(e.relatedTarget))t.style.transform='';
+});
+
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const id=a.getAttribute('href'),t=id.length>1&&$(id);if(!t)return;
+  e.preventDefault();
+  t.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+  try{history.replaceState(null,'',id)}catch(x){}
+}));
+const rio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting)e.target.classList.add('seen');
+  else if(e.boundingClientRect.top>0)e.target.classList.remove('seen');
+}),{threshold:.12});
+$$('.rv,.head,.yrs,.stackwrap,#creds,.cgrid,.big').forEach((n,i)=>{n.classList.add('rv');rio.observe(n)});
+$$('.works li').forEach((n,i)=>n.style.transitionDelay=i*.08+'s');
+
+const reel=$('#reel');
+let boost=1,lastY=scrollY,spinning=false;
+const reelAnim=()=>reel.getAnimations()[0];
+function spin(){
+  const a=reelAnim();
+  if(!a){spinning=false;return}
+  boost+=(1-boost)*.05;
+  if(boost<1.02){boost=1;spinning=false}
+  a.playbackRate=boost;
+  if(spinning)requestAnimationFrame(spin);
+}
+addEventListener('scroll',()=>{
+  if(calm)return;
+  const d=Math.abs(scrollY-lastY);lastY=scrollY;
+  boost=Math.min(6,Math.max(boost,1+d/12));
+  const a=reelAnim();
+  if(a)a.playbackRate=boost;
+  if(!spinning){spinning=true;requestAnimationFrame(spin)}
+},{passive:true});
