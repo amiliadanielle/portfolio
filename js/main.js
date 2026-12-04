@@ -1,6 +1,5 @@
 const PHOTO_SRC="";
 const ABOUT_PHOTOS=["",""];
-// Resume file inside the images/ folder (change the name/extension here if yours differs)
 const RESUME_URL="images/Amilia Tanajura - Resume.pdf";
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -14,7 +13,10 @@ const toast=$('#toast');
 const say=m=>{toast.textContent=m;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2400)};
 
 const projects=[
- {name:'DormEase',role:'Web Developer',url:'https://github.com/9rzaaa/DormEase.git',site:'https://srbdormease.com',text:'A web and mobile dormitory management system. It was built as our thesis project and as a functional system for Sanctissimo Rosario Ladies Dormitory in Sampaloc, Manila.'},
+ {name:'DormEase',role:'Web Developer',url:'https://github.com/9rzaaa/DormEase.git',site:'https://srbdormease.com',text:'A web and mobile dormitory management system. It was built as our thesis project and as a functional system for Sanctissimo Rosario Ladies Dormitory in Sampaloc, Manila.',shots:[
+  {kind:'web',src:'images/dormease-web.png',label:'Website',host:'srbdormease.com',alt:'DormEase website home page for Sanctissimo Rosario Ladies Dormitory, with the headline "Your home away from home" and a photo of the dormitory entrance.'},
+  {kind:'app',src:'images/dormease-app.jpg',label:'Mobile app',alt:'DormEase mobile app home screen showing a resident greeting, current bill, pending requests, emergency hotlines and quick actions for maintenance, emergency report, water bill and visitor registration.'}
+ ]},
  {name:'Camp Flog Gnaw',role:'Full-Stack Developer',url:'https://github.com/amiliadanielle/CI4-Camp-Flog-Gnaw.git',text:'A demo storefront and content hub inspired by the Camp Flog Gnaw festival, where fans can explore event details and browse limited merch drops.'},
  {name:'Joy Bus',role:'Front-End Developer',url:'https://github.com/amiliadanielle/AWD-Seatwork-1-5-TA-25.git',text:'A front-end prototype of an online bus ticketing system with seat reservation and simulated payment.'}
 ];
@@ -150,6 +152,35 @@ const toys=[
       b.setAttribute('aria-pressed','false');if(i%4===2)b.style.gridColumn='4';bus.append(b)}
     return [bus,out,note()]}
 ];
+
+const shotBox=el('dialog',{className:'modal shotbox'});
+const shotImg=el('img',{alt:''});
+const shotCap=el('span',{className:'mono'});
+const shotClose=el('button',{className:'xbtn',type:'button'},'×');
+shotClose.setAttribute('aria-label','Close');
+shotBox.append(el('div',{className:'mbar'},shotCap,shotClose),el('div',{className:'shotview'},shotImg));
+document.body.append(shotBox);
+shotClose.onclick=()=>shotBox.close();
+shotBox.addEventListener('click',e=>{if(e.target===shotBox)shotBox.close()});
+shotBox.addEventListener('close',()=>shotImg.removeAttribute('src'));
+const openShot=s=>{shotImg.src=s.src;shotImg.alt=s.alt;shotCap.textContent=s.label;shotBox.showModal()};
+const shotFig=s=>{
+  const img=el('img',{src:s.src,alt:s.alt,loading:'lazy',decoding:'async'});
+  const frame=el('div',{className:'frame '+s.kind});
+  if(s.kind==='web')frame.append(el('div',{className:'chrome'},el('i'),el('i'),el('i'),el('span',{className:'mono'},s.host||'')));
+  frame.append(img);
+  const btn=el('button',{type:'button',className:'shotbtn',onclick:()=>openShot(s)},frame);
+  btn.setAttribute('aria-label','Enlarge '+s.label+' screenshot');
+  const fig=el('figure',{className:'shotfig '+s.kind},btn,el('figcaption',{className:'mono'},s.label));
+  img.onerror=()=>{
+    fig.hidden=true;
+    const grid=fig.parentElement;
+    if(grid&&[...grid.children].every(c=>c.hidden))grid.parentElement.hidden=true;
+  };
+  return fig;
+};
+const shotSection=list=>el('div',{className:'shotsec'},el('p',{className:'shotlabel mono'},'screenshots'),el('div',{className:'shots'},...list.map(shotFig)));
+
 const openProject=i=>$$('li',worksEl).forEach((li,j)=>{
   const on=i===j;li.classList.toggle('open',on);
   $('.wbtn',li).setAttribute('aria-expanded',String(on));$('.panel',li).inert=!on;
@@ -162,7 +193,9 @@ projects.forEach((p,i)=>{
     el('div',{className:'row',style:'margin:0'},
       el('a',{className:'btn',href:p.url,target:'_blank',rel:'noopener'},'view repository ↗'),
       ...((p.site||'').trim()?[el('a',{className:'btn solid',href:p.site.trim(),target:'_blank',rel:'noopener'},'visit website ↗')]:[])));
-  const panel=el('div',{className:'panel',id:'proj'+i},el('div',{className:'clip'},el('div',{className:'detail'},info,el('div',{className:'toy'},...toys[i]()))));
+  const parts=[el('div',{className:'detail'},info,el('div',{className:'toy'},...toys[i]()))];
+  if(p.shots&&p.shots.length)parts.push(shotSection(p.shots));
+  const panel=el('div',{className:'panel',id:'proj'+i},el('div',{className:'clip'},...parts));
   panel.inert=true;
   const li=el('li',{className:'rv'},b,panel);
   b.onclick=()=>{
@@ -197,7 +230,6 @@ const sealText=org=>{
 };
 const shortName=n=>n.replace(/^Cisco Certified Support Technician /,'CCST ').replace(/^CCNA: /,'CCNA · ');
 function fillCert(i){
-  // null-safe: works with both the old and the new pop-up markup in index.html
   const T=(sel,v)=>{const n=$(sel);if(n)n.textContent=v;return n};
   const H=(sel,hide)=>{const n=$(sel);if(n)n.hidden=hide};
   current=(i+certs.length)%certs.length;
@@ -251,7 +283,6 @@ function openResume(){
   const dl=$('#rDownload');dl.href=url;dl.setAttribute('download','Amilia Tanajura - Resume'+(url.match(/\.[a-z0-9]+$/i)||[''])[0]);
   resumeModal.showModal();
 }
-// null-safe: if an older index.html is used, the rest of the page must still work
 if(resumeBtn&&resumeModal&&rBody){
   resumeBtn.addEventListener('click',openResume);
   const rc=$('#rClose');if(rc)rc.onclick=()=>resumeModal.close();
