@@ -386,3 +386,46 @@ body.lite .creds,body.lite .creds li{border-color:rgba(244,244,239,.2)}
 @keyframes printx{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @media(prefers-reduced-motion:reduce){.strip{clip-path:none!important;animation:none!important}}
 .btn.solid:hover,.ticket.flip,.seat[aria-pressed="true"]{color:var(--bg)}
+
+/* Resume pop-up */
+.modal.resume{width:min(900px,calc(100% - 24px));height:min(92vh,calc(100% - 24px));display:none;flex-direction:column;overflow:hidden}
+.modal.resume[open]{display:flex}
+.modal.resume .mbar{flex:none;gap:12px;flex-wrap:wrap}
+.rtools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+.rbody{flex:1;min-height:0;background:var(--soft);display:flex;justify-content:center;overflow:auto}
+.rbody iframe{width:100%;height:100%;border:0;background:#fff}
+.rbody img{max-width:100%;height:auto;align-self:flex-start}
+@media(max-width:560px){.rtools .btn.sm{padding:5px 9px}}
+
+/* Certificate pop-up redesign */
+.modal.cert{width:min(720px,calc(100% - 24px))}
+.cert .mbody{gap:20px;padding:clamp(16px,3.5vw,30px)}
+.cframe{position:relative;overflow:hidden;padding:clamp(22px,4vw,38px);background:var(--soft);border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-9px;display:grid;gap:16px}
+.cframe::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 11px,var(--grid) 11px 12px);pointer-events:none}
+.cframe>*{position:relative}
+.cyear{position:absolute!important;right:-.04em;bottom:-.2em;font-family:var(--script);font-size:clamp(6rem,22vw,11rem);line-height:1;color:var(--accent);opacity:.14;pointer-events:none;user-select:none}
+.ctop{display:flex;align-items:center;gap:14px}
+.cseal{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--fg);color:var(--bg);font-family:var(--mono);font-weight:500;font-size:.8rem;letter-spacing:.03em;line-height:1;box-shadow:0 0 0 3px var(--soft),0 0 0 4px var(--fg)}
+.cissuer{display:grid;gap:3px}
+.cissuer .mono:first-child{font-weight:500}
+.cdim{color:var(--muted)}
+.cert .cframe h3{font-size:clamp(1.5rem,4.2vw,2.3rem);line-height:1.02;overflow-wrap:anywhere}
+.cert .cframe .body{max-width:46ch}
+.cert .facts{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border:1px solid var(--line)}
+.cert .facts>div{padding:14px 16px;border-right:1px solid var(--line)}
+.cert .facts>div:last-child{border-right:0}
+.cert .facts dd{font-size:1.02rem}
+.cskills{display:grid;gap:10px}
+.cverify{justify-self:start}
+.cverify[aria-disabled="true"]{opacity:.5;pointer-events:none}
+.cert .mnav{gap:10px}
+.cert .mnav button{width:auto;height:auto;min-width:0;border-radius:99px;padding:9px 16px;display:flex;align-items:center;gap:10px;font-size:1rem}
+.cert .mnav button .nm{font-size:.68rem;max-width:11em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);transition:color .2s}
+.cert .mnav button:hover .nm{color:inherit}
+@media(max-width:560px){
+  .cert .mnav button .nm{display:none}
+  .cert .mnav{justify-content:space-between}
+  .cseal{width:54px;height:54px;font-size:.7rem}
+  .cert .facts>div{border-right:0;border-bottom:1px solid var(--line)}
+  .cert .facts>div:last-child{border-bottom:0}
+}
