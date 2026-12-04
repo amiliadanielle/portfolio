@@ -292,6 +292,8 @@ if(resumeBtn&&resumeModal&&rBody){
   const rc=$('#rClose');if(rc)rc.onclick=()=>resumeModal.close();
   resumeModal.addEventListener('click',e=>{if(e.target===resumeModal)resumeModal.close()});
   resumeModal.addEventListener('close',()=>rBody.replaceChildren());
+  const navResume=$('#navResume');
+  if(navResume)navResume.addEventListener('click',e=>{e.preventDefault();openResume()});
 }
 $$('.copy').forEach(b=>b.onclick=()=>{
   const t=b.previousElementSibling.textContent;
