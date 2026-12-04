@@ -6,6 +6,7 @@
 <title>Amilia Tañajura | Web & Mobile Developer</title>
 <link rel="icon" type="image/png" href="images/logo-nav.png">
 <link rel="apple-touch-icon" href="images/logo-nav.png">
+<meta name="theme-color" content="#1F1F1D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=DM+Mono:wght@400;500&family=Meow+Script&family=Special+Elite&display=swap" rel="stylesheet">
@@ -46,7 +47,7 @@
       <p class="lead rv">a motivated IT student who brings creativity, adaptability and attention to detail.</p>
       <p class="body rv">I work on digital things that have to function well and look good. My skills cover front-end development, responsive web design, UI/UX design and technical support, and I’m ready to put them toward a team’s goals.</p>
       <ul class="tags rv"><li>responsive web design</li><li>ui / ux design</li><li>basic troubleshooting</li><li>graphic design</li><li>communication</li><li>attention to detail</li><li>adaptability</li><li>organizational skills</li></ul>
-      <div class="row rv"><a class="btn solid" id="resume" href="#" target="_blank" rel="noopener">Resume ↗</a></div>
+      <div class="row rv"><button class="btn solid" id="resume" type="button" aria-haspopup="dialog">Resume ↗</button></div>
     </div>
     <div class="prints rv" id="prints"><figure class="shot"><img src="images/photo-1.jpg" alt="Photo 1 of Amilia"></figure><figure class="shot"><img src="images/photo-2.jpg" alt="Photo 2 of Amilia"></figure></div>
   </div>
@@ -84,22 +85,46 @@
   <ul class="creds" id="creds"></ul>
 </section>
 
-<dialog class="modal" id="modal" aria-labelledby="mName">
+<dialog class="modal cert" id="modal" aria-labelledby="mName">
   <div class="mbar"><span class="mono" id="mCount"></span><button class="xbtn" id="mClose" type="button" aria-label="Close">×</button></div>
   <div class="mbody" id="mBody">
-    <span class="mono" id="mOrg"></span>
-    <h3 id="mName"></h3>
-    <p class="body" id="mAbout"></p>
-    <dl class="facts" id="mFacts"></dl>
-    <div class="row" id="mSkills" style="margin:0"></div>
-    <a class="btn solid" id="mVerify" target="_blank" rel="noopener">Verify with Credly ↗</a>
+    <aside class="cbadge" aria-hidden="true">
+      <span class="cslot"></span>
+      <span class="cseal" id="mSeal"></span>
+      <span class="mono cissue" id="mOrg"></span>
+      <span class="cstamp"><span class="mono">issued</span><b id="mYear"></b></span>
+      <span class="cbars"></span>
+    </aside>
+    <div class="cmain">
+      <span class="mono cdim">Certification</span>
+      <h3 id="mName"></h3>
+      <p class="body" id="mAbout"></p>
+      <dl class="facts" id="mFacts"></dl>
+      <div class="cskills" id="mSkillsWrap"><span class="mono cdim">Skills covered</span><div class="row" id="mSkills" style="margin:0"></div></div>
+      <a class="btn solid cverify" id="mVerify" target="_blank" rel="noopener">Verify with Credly ↗</a>
+    </div>
   </div>
-  <div class="mnav"><button id="mPrev" type="button" aria-label="Previous certificate">←</button><span class="mono">Use ← → keys</span><button id="mNext" type="button" aria-label="Next certificate">→</button></div>
+  <div class="mnav">
+    <button id="mPrev" type="button" aria-label="Previous certificate"><span aria-hidden="true">←</span><span class="mono nm" id="mPrevName"></span></button>
+    <button id="mNext" type="button" aria-label="Next certificate"><span class="mono nm" id="mNextName"></span><span aria-hidden="true">→</span></button>
+  </div>
+</dialog>
+
+<dialog class="modal resume" id="resumeModal" aria-labelledby="rTitle">
+  <div class="mbar">
+    <span class="mono" id="rTitle">Amilia Tanajura - Resume</span>
+    <span class="rtools">
+      <a class="btn sm" id="rOpen" target="_blank" rel="noopener">Open in new tab ↗</a>
+      <a class="btn sm" id="rDownload" download>Download ↓</a>
+      <button class="xbtn" id="rClose" type="button" aria-label="Close">×</button>
+    </span>
+  </div>
+  <div class="rbody" id="rBody"></div>
 </dialog>
 
 <section id="contact">
   <div class="head"><h2 data-split>let’s talk</h2><p class="mono" id="greet">Hello.</p></div>
-  <h2 class="big" id="ch" aria-label="Good design start with good collaboration"><span style="--k:-1">Good products</span><span style="--k:1">start with</span><span style="--k:-1">good collaboration</span></h2>
+  <h2 class="big" id="ch" aria-label="Good products start with good collaboration"><span style="--k:-1">Good products</span><span style="--k:1">start with</span><span style="--k:-1">good collaboration</span></h2>
   <div class="cgrid">
     <div>
       <div class="lines">
