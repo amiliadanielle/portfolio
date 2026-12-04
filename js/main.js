@@ -1,6 +1,8 @@
 const PHOTO_SRC="";
 const ABOUT_PHOTOS=["",""];
-const RESUME_URL="images/Amilia Tanajura - Resume.pdf";const $=(s,r=document)=>r.querySelector(s);
+// Resume file inside the images/ folder (change the name/extension here if yours differs)
+const RESUME_URL="images/Amilia Tanajura - Resume.pdf";
+const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const el=(tag,props={},...kids)=>{const n=document.createElement(tag);for(const k in props){k in n?n[k]=props[k]:n.setAttribute(k,props[k])}n.append(...kids);return n};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -12,7 +14,7 @@ const toast=$('#toast');
 const say=m=>{toast.textContent=m;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2400)};
 
 const projects=[
- {name:'DormEase',role:'Web Developer',url:'https://github.com/9rzaaa/DormEase.git',text:'A web and mobile dormitory management system. It was built as our thesis project and as a functional system for Sanctissimo Rosario Ladies Dormitory in Sampaloc, Manila.'},
+ {name:'DormEase',role:'Web Developer',url:'https://github.com/9rzaaa/DormEase.git',site:'https://srbdormease.com',text:'A web and mobile dormitory management system. It was built as our thesis project and as a functional system for Sanctissimo Rosario Ladies Dormitory in Sampaloc, Manila.'},
  {name:'Camp Flog Gnaw',role:'Full-Stack Developer',url:'https://github.com/amiliadanielle/CI4-Camp-Flog-Gnaw.git',text:'A demo storefront and content hub inspired by the Camp Flog Gnaw festival, where fans can explore event details and browse limited merch drops.'},
  {name:'Joy Bus',role:'Front-End Developer',url:'https://github.com/amiliadanielle/AWD-Seatwork-1-5-TA-25.git',text:'A front-end prototype of an online bus ticketing system with seat reservation and simulated payment.'}
 ];
@@ -21,17 +23,17 @@ const projects=[
 const projectStacks=[[["Languages", "PHP, JavaScript, HTML, CSS"], ["Backend", "Laravel 13"], ["Database", "MySQL (Railway)"], ["Mobile", "React Native with Expo"]], [["Languages", "PHP, HTML, CSS, JavaScript"], ["Backend", "CodeIgniter 4"], ["Database", "MySQL"], ["Tools", "Tailwind CSS, Docker, Nginx"]], [["Languages", "HTML, CSS, JavaScript"], ["Backend", "None (front-end prototype)"]]];
 
 const CREDLY_LINKS={
- 'Cisco Certified Support Technician Cybersecurity (CCST Cybersecurity)': 'https://www.credly.com/badges/4bbdb0cd-96ff-48c6-944c-3862f9fe01ae',
- 'Network Security Support Technician': 'https://www.credly.com/badges/d2257e3e-8a9e-4de5-89cd-376540f29941',
- 'CyberOps Associate': 'https://www.credly.com/badges/3f267252-4922-4e68-abe5-83f5aeb97b48',
- 'PMI Project Management Ready™': 'https://www.credly.com/badges/ffe7370b-dfc8-45c0-9fb0-8d16839252dc',
- 'DevNet Associate': 'https://www.credly.com/badges/be93b346-b5a0-47a4-943b-e91abf5f6928',
- 'Linux Essentials': 'https://www.credly.com/badges/99483ed9-96eb-4a2f-8583-4aa5a060c138',
- 'CCNA: Enterprise Networking, Security, and Automation': 'https://www.credly.com/badges/4e7a5d16-1ccc-407f-8135-fdc5af8bbf42',
- 'CCNA: Switching, Routing, and Wireless Essentials': 'https://www.credly.com/badges/6c7e2979-32d2-4b31-819c-68b02472edb0',
- 'IT Specialist: Python': 'https://www.credly.com/badges/d4d65dca-fe05-4101-8e23-decf15722917',
- 'Cisco Certified Support Technician Networking (CCST Networking)': 'https://www.credly.com/badges/fd991e00-8720-4ea9-ac3f-d24db2f5f9f1',
- 'CCNA: Introduction to Networks': 'https://www.credly.com/badges/6c67747a-89b3-479d-bc51-23f75e287cfe'
+ 'Cisco Certified Support Technician Cybersecurity (CCST Cybersecurity)': '',
+ 'Network Security Support Technician': '',
+ 'CyberOps Associate': '',
+ 'PMI Project Management Ready™': '',
+ 'DevNet Associate': '',
+ 'Linux Essentials': '',
+ 'CCNA: Enterprise Networking, Security, and Automation': '',
+ 'CCNA: Switching, Routing, and Wireless Essentials': '',
+ 'IT Specialist: Python': '',
+ 'Cisco Certified Support Technician Networking (CCST Networking)': '',
+ 'CCNA: Introduction to Networks': ''
 };
 
 const CERT_INFO={
@@ -157,7 +159,9 @@ projects.forEach((p,i)=>{
   b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','proj'+i);
   const info=el('div',{className:'info'},el('p',{className:'ptext'},p.text),
     el('dl',{className:'stackinfo'},...projectStacks[i].map(([k,v])=>el('div',{},el('dt',{},k.toLowerCase()),el('dd',{},v)))),
-    el('a',{className:'btn',href:p.url,target:'_blank',rel:'noopener'},'view repository ↗'));
+    el('div',{className:'row',style:'margin:0'},
+      el('a',{className:'btn',href:p.url,target:'_blank',rel:'noopener'},'view repository ↗'),
+      ...((p.site||'').trim()?[el('a',{className:'btn solid',href:p.site.trim(),target:'_blank',rel:'noopener'},'visit website ↗')]:[])));
   const panel=el('div',{className:'panel',id:'proj'+i},el('div',{className:'clip'},el('div',{className:'detail'},info,el('div',{className:'toy'},...toys[i]()))));
   panel.inert=true;
   const li=el('li',{className:'rv'},b,panel);
@@ -186,17 +190,29 @@ showCat(0);
 const credEl=$('#creds'),modal=$('#modal');
 let current=0;
 const yearOf=c=>c.date.slice(-4);
+const sealText=org=>{
+  if(!org)return '★';
+  const p=org.match(/\(([^)]+)\)/);if(p)return p[1];
+  return org.length<=6?org.toUpperCase():org.split(/\s+/).map(w=>w[0]).join('').slice(0,3).toUpperCase();
+};
+const shortName=n=>n.replace(/^Cisco Certified Support Technician /,'CCST ').replace(/^CCNA: /,'CCNA · ');
 function fillCert(i){
   current=(i+certs.length)%certs.length;
-  const c=certs[current];
+  const c=certs[current],prev=certs[(current-1+certs.length)%certs.length],next=certs[(current+1)%certs.length];
   $('#mCount').textContent=String(current+1).padStart(2,'0')+' / '+String(certs.length).padStart(2,'0');
   $('#mName').textContent=c.name;
   $('#mOrg').textContent=c.org||'Certification';
+  $('#mSeal').textContent=sealText(c.org);
+  $('#mYear').textContent=yearOf(c);
   const info=CERT_INFO[c.name]||['',[]],about=c.about||info[0];
   $('#mAbout').textContent=about;$('#mAbout').hidden=!about;
   const facts=[['Issued',c.date],['Expires',c.expires],['Credential ID',c.id]].filter(f=>f[1]);
   $('#mFacts').replaceChildren(...facts.map(([k,v])=>el('div',{},el('dt',{className:'mono'},k),el('dd',{},v))));
-  $('#mSkills').replaceChildren(...(c.skills.length?c.skills:info[1]).map(s=>el('span',{className:'pill mono'},s)));
+  $('#mFacts').hidden=!facts.length;
+  const skills=c.skills.length?c.skills:info[1];
+  $('#mSkills').replaceChildren(...skills.map(s=>el('span',{className:'pill mono'},s)));
+  $('#mSkillsWrap').hidden=!skills.length;
+  $('#mPrevName').textContent=shortName(prev.name);$('#mNextName').textContent=shortName(next.name);
   const v=$('#mVerify'),url=(CREDLY_LINKS[c.name]||c.url).trim(),ok=/^https:\/\//.test(url);
   if(ok){v.href=url;v.removeAttribute('aria-disabled');v.textContent='Verify with Credly ↗'}
   else{v.removeAttribute('href');v.setAttribute('aria-disabled','true');v.textContent='Credly link not added yet'}
@@ -224,9 +240,21 @@ $('#mNext').onclick=()=>fillCert(current+1);
 modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
 modal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')fillCert(current+1);if(e.key==='ArrowLeft')fillCert(current-1)});
 
-const resumeBtn=$('#resume');
-if(RESUME_URL.trim())resumeBtn.href=RESUME_URL.trim();
-else resumeBtn.addEventListener('click',e=>{e.preventDefault();say('Resume link not added yet')});
+const resumeBtn=$('#resume'),resumeModal=$('#resumeModal'),rBody=$('#rBody');
+function openResume(){
+  const url=encodeURI(RESUME_URL.trim());
+  const isImg=/\.(png|jpe?g|webp)$/i.test(url);
+  rBody.replaceChildren(isImg
+    ?el('img',{src:url,alt:'Amilia Tanajura - Resume'})
+    :el('iframe',{src:url+'#toolbar=0&navpanes=0',title:'Amilia Tanajura - Resume'}));
+  $('#rOpen').href=url;
+  const dl=$('#rDownload');dl.href=url;dl.setAttribute('download','Amilia Tanajura - Resume'+(url.match(/\.[a-z0-9]+$/i)||[''])[0]);
+  resumeModal.showModal();
+}
+resumeBtn.addEventListener('click',openResume);
+$('#rClose').onclick=()=>resumeModal.close();
+resumeModal.addEventListener('click',e=>{if(e.target===resumeModal)resumeModal.close()});
+resumeModal.addEventListener('close',()=>rBody.replaceChildren());
 $$('.copy').forEach(b=>b.onclick=()=>{
   const t=b.previousElementSibling.textContent;
   const done=()=>{b.textContent='Copied';say('Copied to clipboard');setTimeout(()=>b.textContent='Copy',1600)};
