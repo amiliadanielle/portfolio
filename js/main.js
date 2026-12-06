@@ -12,7 +12,10 @@ const root=document.documentElement;
 const toast=$('#toast');
 const say=m=>{toast.textContent=m;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2400)};
 
+const DEMO_NOTE="This is a demo site only. It has no functioning backend.";
+
 const dormShots=[
+  {kind:'web',src:'images/dormease-admin.png',label:'Admin',host:'srbdormease.com',alt:'DormEase admin page for managing the dormitory.'},
   {kind:'web',src:'images/dormease-web.png',label:'Website',host:'srbdormease.com',alt:'DormEase website home page for Sanctissimo Rosario Ladies Dormitory, with the headline "Your home away from home" and a photo of the dormitory entrance.'},
   {kind:'app',src:'images/dormease-app.png',label:'Mobile app',alt:'DormEase mobile app home screen showing a resident greeting, current bill, pending requests, emergency hotlines and quick actions for maintenance, emergency report, water bill and visitor registration.'}
 ];
@@ -23,13 +26,17 @@ const cfgShots=[
   {kind:'web',src:'images/cfg-web-3.png',label:'Merch',host:'amiliadanielle.github.io/cfg-demo',alt:'Camp Flog Gnaw demo website merch page showing limited merch drops.'}
 ];
 
-const projects=[
- {name:'DormEase',role:'Web Developer',url:'https://github.com/9rzaaa/DormEase.git',site:'https://srbdormease.com',text:'A web and mobile dormitory management system. It was built as our thesis project and as a functional system for Sanctissimo Rosario Ladies Dormitory in Sampaloc, Manila.',},
- {name:'Camp Flog Gnaw',role:'',url:'https://github.com/amiliadanielle/cfg-demo.git',site:'https://amiliadanielle.github.io/cfg-demo/',text:'A demo storefront and content hub inspired by the Camp Flog Gnaw festival, where fans can explore event details and browse limited merch drops.'}
+const breauxShots=[
+  {kind:'web',src:'images/breaux-web.png',label:'Home',host:'amiliadanielle.github.io/breaux-records-demo',alt:'Breaux Records demo website home page showing best sellers and fresh vinyl drops.'},
+  {kind:'web',src:'images/breaux-web-2.png',label:'Shop',host:'amiliadanielle.github.io/breaux-records-demo',alt:'Breaux Records demo website catalog with a search bar showing live suggestions.'},
+  {kind:'web',src:'images/breaux-web-3.png',label:'Cart',host:'amiliadanielle.github.io/breaux-records-demo',alt:'Breaux Records demo website cart with a promo code field and checkout button.'}
 ];
 
-
-const projectStacks=[[["Languages", "PHP, JavaScript, HTML, CSS"], ["Backend", "Laravel 13"], ["Database", "MySQL (Railway)"], ["Mobile", "React Native with Expo"]], [["Languages", "PHP, HTML, CSS, JavaScript"], ["Backend", "CodeIgniter 4"], ["Database", "MySQL"], ["Tools", "Tailwind CSS, Docker, Nginx"]], [["Languages", "HTML, CSS, JavaScript"], ["Backend", "None (front-end prototype)"]]];
+const projects=[
+ {name:'DormEase',role:'Web Developer',url:'https://github.com/9rzaaa/DormEase.git',site:'https://srbdormease.com',text:'A web and mobile dormitory management system. It was built as our thesis project and as a functional system for Sanctissimo Rosario Ladies Dormitory in Sampaloc, Manila.',note:'',stack:[["Languages","PHP, JavaScript, HTML, CSS"],["Backend","Laravel 13"],["Database","MySQL (Railway)"],["Mobile","React Native with Expo"]]},
+ {name:'Camp Flog Gnaw',role:'',url:'https://github.com/amiliadanielle/cfg-demo.git',site:'https://amiliadanielle.github.io/cfg-demo/',text:'A demo storefront and content hub inspired by the Camp Flog Gnaw festival, where fans can explore event details and browse limited merch drops.',note:DEMO_NOTE,stack:[["Languages","HTML, CSS, JavaScript"],["Backend","None (front-end prototype)"]]},
+ {name:'Breaux Records',role:'Web Developer',url:'https://github.com/amiliadanielle/breaux-records-demo.git',site:'https://amiliadanielle.github.io/breaux-records-demo/',text:'A demo vinyl record shop where visitors can browse best sellers and fresh drops, search with live suggestions, add records to a cart, apply a promo code and go through a simulated checkout. Sign up and log in work in the browser only.',note:DEMO_NOTE,stack:[["Languages","HTML, CSS, JavaScript"],["Backend","None (front-end prototype)"],["Storage","Browser localStorage"],["Hosting","GitHub Pages"]]}
+];
 
 const CREDLY_LINKS={
  'Cisco Certified Support Technician Cybersecurity (CCST Cybersecurity)': 'https://www.credly.com/badges/4bbdb0cd-96ff-48c6-944c-3862f9fe01ae',
@@ -145,24 +152,6 @@ for(let i=0;i<12;i++)$('#reel').append(el('div',{},el('img',{src:STRIP_PHOTO,alt
 })();
 
 const worksEl=$('#works');
-const note=()=>el('small',{},'A playful sketch made for this portfolio, not the project itself.');
-const toys=[
-  ()=>{const figs=dormShots.map(shotFig);const stage=el('div',{className:'stage'},...figs);const seg=el('div',{className:'seg'});
-    const show=i=>{figs.forEach((f,j)=>{f.hidden=i!==j});[...seg.children].forEach((c,j)=>c.setAttribute('aria-pressed',String(i===j)))};
-    ['Web','Mobile'].forEach((n,i)=>seg.append(el('button',{type:'button',onclick:()=>show(i)},n)));
-    show(0);
-    return [seg,stage]},
-  ()=>{const figs=cfgShots.map(shotFig);const stage=el('div',{className:'stage'},...figs);const seg=el('div',{className:'seg'});
-    const show=i=>{figs.forEach((f,j)=>{f.hidden=i!==j});[...seg.children].forEach((c,j)=>c.setAttribute('aria-pressed',String(i===j)))};
-    cfgShots.forEach((x,i)=>seg.append(el('button',{type:'button',onclick:()=>show(i)},x.label)));
-    show(0);
-    return [seg,stage]},
-  ()=>{const out=el('p',{className:'mono',style:'margin:0'},'Pick your seats'),bus=el('div',{className:'bus'}),picked=new Set(),taken=[2,7,8,13];
-    for(let i=0;i<16;i++){const id=(Math.floor(i/4)+1)+'ABCD'[i%4];
-      const b=el('button',{type:'button',className:'seat',disabled:taken.includes(i),onclick:()=>{picked.has(id)?picked.delete(id):picked.add(id);b.setAttribute('aria-pressed',String(picked.has(id)));out.textContent=picked.size?'Selected: '+[...picked].sort().join(', '):'Pick your seats'}},id);
-      b.setAttribute('aria-pressed','false');if(i%4===2)b.style.gridColumn='4';bus.append(b)}
-    return [bus,out,note()]}
-];
 
 const shotBox=el('dialog',{className:'modal shotbox'});
 const shotImg=el('img',{alt:''});
@@ -192,6 +181,22 @@ const shotFig=s=>{
 };
 const shotSection=list=>el('div',{className:'shotsec'},el('p',{className:'shotlabel mono'},'screenshots'),el('div',{className:'shots'},...list.map(shotFig)));
 
+const shotToy=(list,names)=>{
+  const figs=list.map(shotFig);
+  const stage=el('div',{className:'stage'},...figs);
+  const seg=el('div',{className:'seg'});
+  const show=i=>{figs.forEach((f,j)=>{f.hidden=i!==j});[...seg.children].forEach((c,j)=>c.setAttribute('aria-pressed',String(i===j)))};
+  names.forEach((n,i)=>seg.append(el('button',{type:'button',onclick:()=>show(i)},n)));
+  show(0);
+  return [seg,stage];
+};
+
+const toys=[
+  ()=>shotToy(dormShots,['Admin','Web','Mobile']),
+  ()=>shotToy(cfgShots,cfgShots.map(x=>x.label)),
+  ()=>shotToy(breauxShots,breauxShots.map(x=>x.label))
+];
+
 const openProject=i=>$$('li',worksEl).forEach((li,j)=>{
   const on=i===j;li.classList.toggle('open',on);
   $('.wbtn',li).setAttribute('aria-expanded',String(on));$('.panel',li).inert=!on;
@@ -200,7 +205,8 @@ projects.forEach((p,i)=>{
   const b=el('button',{type:'button',className:'wbtn'},el('span',{className:'n'},String(i+1).padStart(3,'0')),el('span',{className:'t'},p.name.toLowerCase()),el('span',{className:'r'},p.role.toLowerCase()),el('span',{className:'x','aria-hidden':'true'},'+'));
   b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','proj'+i);
   const info=el('div',{className:'info'},el('p',{className:'ptext'},p.text),
-    el('dl',{className:'stackinfo'},...projectStacks[i].map(([k,v])=>el('div',{},el('dt',{},k.toLowerCase()),el('dd',{},v)))),
+    ...(p.note?[el('p',{className:'demonote mono',style:'margin:0;color:var(--muted);font-size:.74rem;text-transform:none;line-height:1.5'},'Note: '+p.note)]:[]),
+    el('dl',{className:'stackinfo'},...p.stack.map(([k,v])=>el('div',{},el('dt',{},k.toLowerCase()),el('dd',{},v)))),
     el('div',{className:'row',style:'margin:0'},
       el('a',{className:'btn',href:p.url,target:'_blank',rel:'noopener'},'view repository ↗'),
       ...((p.site||'').trim()?[el('a',{className:'btn solid',href:p.site.trim(),target:'_blank',rel:'noopener'},'visit website ↗')]:[])));
