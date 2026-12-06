@@ -25,7 +25,7 @@ const cfgShots=[
 
 const projects=[
  {name:'DormEase',role:'Web Developer',url:'https://github.com/9rzaaa/DormEase.git',site:'https://srbdormease.com',text:'A web and mobile dormitory management system. It was built as our thesis project and as a functional system for Sanctissimo Rosario Ladies Dormitory in Sampaloc, Manila.',},
- {name:'Camp Flog Gnaw',role:'Full-Stack Developer',url:'https://github.com/amiliadanielle/cfg-demo.git',site:'https://amiliadanielle.github.io/cfg-demo/',text:'A demo storefront and content hub inspired by the Camp Flog Gnaw festival, where fans can explore event details and browse limited merch drops.'}
+ {name:'Camp Flog Gnaw',role:'',url:'https://github.com/amiliadanielle/cfg-demo.git',site:'https://amiliadanielle.github.io/cfg-demo/',text:'A demo storefront and content hub inspired by the Camp Flog Gnaw festival, where fans can explore event details and browse limited merch drops.'}
 ];
 
 
