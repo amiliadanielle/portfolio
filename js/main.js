@@ -17,10 +17,15 @@ const dormShots=[
   {kind:'app',src:'images/dormease-app.png',label:'Mobile app',alt:'DormEase mobile app home screen showing a resident greeting, current bill, pending requests, emergency hotlines and quick actions for maintenance, emergency report, water bill and visitor registration.'}
 ];
 
+const cfgShots=[
+  {kind:'web',src:'images/cfg-web.png',label:'Website',host:'amiliadanielle.github.io/cfg-demo',alt:'Camp Flog Gnaw demo website home page showing event details and limited merch drops.'},
+  {kind:'web',src:'images/cfg-web-2.png',label:'Tickets',host:'amiliadanielle.github.io/cfg-demo',alt:'Camp Flog Gnaw demo website preview showing event details.'},
+  {kind:'web',src:'images/cfg-web-3.png',label:'Merch',host:'amiliadanielle.github.io/cfg-demo',alt:'Camp Flog Gnaw demo website merch page showing limited merch drops.'}
+];
+
 const projects=[
  {name:'DormEase',role:'Web Developer',url:'https://github.com/9rzaaa/DormEase.git',site:'https://srbdormease.com',text:'A web and mobile dormitory management system. It was built as our thesis project and as a functional system for Sanctissimo Rosario Ladies Dormitory in Sampaloc, Manila.',},
- {name:'Camp Flog Gnaw',role:'Full-Stack Developer',url:'https://github.com/amiliadanielle/CI4-Camp-Flog-Gnaw.git',text:'A demo storefront and content hub inspired by the Camp Flog Gnaw festival, where fans can explore event details and browse limited merch drops.'},
- {name:'Joy Bus',role:'Front-End Developer',url:'https://github.com/amiliadanielle/AWD-Seatwork-1-5-TA-25.git',text:'A front-end prototype of an online bus ticketing system with seat reservation and simulated payment.'}
+ {name:'Camp Flog Gnaw',role:'Full-Stack Developer',url:'https://github.com/amiliadanielle/cfg-demo.git',site:'https://amiliadanielle.github.io/cfg-demo/',text:'A demo storefront and content hub inspired by the Camp Flog Gnaw festival, where fans can explore event details and browse limited merch drops.'}
 ];
 
 
@@ -147,9 +152,11 @@ const toys=[
     ['Web','Mobile'].forEach((n,i)=>seg.append(el('button',{type:'button',onclick:()=>show(i)},n)));
     show(0);
     return [seg,stage]},
-  ()=>{const title=el('b',{},'Event details'),sub=el('span',{className:'mono'},'Tap to flip');
-    const t=el('button',{type:'button',className:'ticket',onclick:()=>{const f=t.classList.toggle('flip');title.textContent=f?'Limited merch drops':'Event details'}},title,sub);
-    return [t,note()]},
+  ()=>{const figs=cfgShots.map(shotFig);const stage=el('div',{className:'stage'},...figs);const seg=el('div',{className:'seg'});
+    const show=i=>{figs.forEach((f,j)=>{f.hidden=i!==j});[...seg.children].forEach((c,j)=>c.setAttribute('aria-pressed',String(i===j)))};
+    cfgShots.forEach((x,i)=>seg.append(el('button',{type:'button',onclick:()=>show(i)},x.label)));
+    show(0);
+    return [seg,stage]},
   ()=>{const out=el('p',{className:'mono',style:'margin:0'},'Pick your seats'),bus=el('div',{className:'bus'}),picked=new Set(),taken=[2,7,8,13];
     for(let i=0;i<16;i++){const id=(Math.floor(i/4)+1)+'ABCD'[i%4];
       const b=el('button',{type:'button',className:'seat',disabled:taken.includes(i),onclick:()=>{picked.has(id)?picked.delete(id):picked.add(id);b.setAttribute('aria-pressed',String(picked.has(id)));out.textContent=picked.size?'Selected: '+[...picked].sort().join(', '):'Pick your seats'}},id);
