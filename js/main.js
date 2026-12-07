@@ -15,8 +15,8 @@ const say=m=>{toast.textContent=m;toast.classList.add('show');setTimeout(()=>toa
 const DEMO_NOTE="This is a demo site only. It has no functioning backend.";
 
 const dormShots=[
-  {kind:'web',src:'images/dormease-admin.png',label:'Admin',host:'srbdormease.com',alt:'DormEase admin page for managing the dormitory.'},
-  {kind:'web',src:'images/dormease-web.png',label:'Website',host:'srbdormease.com',alt:'DormEase website home page for Sanctissimo Rosario Ladies Dormitory, with the headline "Your home away from home" and a photo of the dormitory entrance.'},
+  {kind:'web',src:'images/dormease-admin.png',label:'Dashboard',host:'srbdormease.com',alt:'DormEase admin page for managing the dormitory.'},
+  {kind:'web',src:'images/dormease-web.png',label:'Announcements',host:'srbdormease.com',alt:'DormEase website home page for Sanctissimo Rosario Ladies Dormitory, with the headline "Your home away from home" and a photo of the dormitory entrance.'},
   {kind:'app',src:'images/dormease-app.png',label:'Mobile app',alt:'DormEase mobile app home screen showing a resident greeting, current bill, pending requests, emergency hotlines and quick actions for maintenance, emergency report, water bill and visitor registration.'}
 ];
 
@@ -179,47 +179,38 @@ const shotFig=s=>{
   };
   return fig;
 };
-const shotSection=list=>el('div',{className:'shotsec'},el('p',{className:'shotlabel mono'},'screenshots'),el('div',{className:'shots'},...list.map(shotFig)));
 
-const shotToy=(list,names)=>{
-  const figs=list.map(shotFig);
-  const stage=el('div',{className:'stage'},...figs);
-  const seg=el('div',{className:'seg'});
-  const show=i=>{figs.forEach((f,j)=>{f.hidden=i!==j});[...seg.children].forEach((c,j)=>c.setAttribute('aria-pressed',String(i===j)))};
-  names.forEach((n,i)=>seg.append(el('button',{type:'button',onclick:()=>show(i)},n)));
-  show(0);
-  return [seg,stage];
-};
+/* ===== Selected works: first screenshot + details for every project ===== */
+const projShots=[dormShots,cfgShots,breauxShots];
 
-const toys=[
-  ()=>shotToy(dormShots,['Admin','Web','Mobile']),
-  ()=>shotToy(cfgShots,cfgShots.map(x=>x.label)),
-  ()=>shotToy(breauxShots,breauxShots.map(x=>x.label))
-];
-
-const openProject=i=>$$('li',worksEl).forEach((li,j)=>{
-  const on=i===j;li.classList.toggle('open',on);
-  $('.wbtn',li).setAttribute('aria-expanded',String(on));$('.panel',li).inert=!on;
-});
 projects.forEach((p,i)=>{
-  const b=el('button',{type:'button',className:'wbtn'},el('span',{className:'n'},String(i+1).padStart(3,'0')),el('span',{className:'t'},p.name.toLowerCase()),el('span',{className:'r'},p.role.toLowerCase()),el('span',{className:'x','aria-hidden':'true'},'+'));
-  b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','proj'+i);
-  const info=el('div',{className:'info'},el('p',{className:'ptext'},p.text),
-    ...(p.note?[el('p',{className:'demonote mono',style:'margin:0;color:var(--muted);font-size:.74rem;text-transform:none;line-height:1.5'},'Note: '+p.note)]:[]),
-    el('dl',{className:'stackinfo'},...p.stack.map(([k,v])=>el('div',{},el('dt',{},k.toLowerCase()),el('dd',{},v)))),
+  const list=projShots[i]||[];
+
+  const stage=el('div',{className:'pshow'});
+  const thumbs=el('div',{className:'pthumbs'});
+  const show=k=>{
+    stage.replaceChildren(shotFig(list[k]));
+    [...thumbs.children].forEach((t,j)=>t.setAttribute('aria-pressed',String(j===k)));
+  };
+  if(list.length>1){
+    list.forEach((s,k)=>thumbs.append(el('button',{type:'button',className:'pthumb',onclick:()=>show(k)},s.label.toLowerCase())));
+  }
+  if(list.length)show(0);
+  const media=el('div',{className:'pmedia'},stage,...(list.length>1?[thumbs]:[]));
+
+  const info=el('div',{className:'pinfo'},
+    el('span',{className:'pnum mono'},String(i+1).padStart(3,'0')+(p.role?'  /  '+p.role.toLowerCase():'')),
+    el('h3',{className:'pname'},p.name.toLowerCase()),
+    el('p',{className:'ptext'},p.text),
+    ...(p.note?[el('p',{className:'pnote mono'},'Note: '+p.note)]:[]),
+    el('dl',{className:'stackinfo'},...p.stack.map(([k,v])=>el('div',{},el('dt',{className:'mono'},k.toLowerCase()),el('dd',{},v)))),
     el('div',{className:'row',style:'margin:0'},
       el('a',{className:'btn',href:p.url,target:'_blank',rel:'noopener'},'view repository ↗'),
-      ...((p.site||'').trim()?[el('a',{className:'btn solid',href:p.site.trim(),target:'_blank',rel:'noopener'},'visit website ↗')]:[])));
-  const parts=[el('div',{className:'detail'},info,el('div',{className:'toy'},...toys[i]()))];
-  if(p.shots&&p.shots.length)parts.push(shotSection(p.shots));
-  const panel=el('div',{className:'panel',id:'proj'+i},el('div',{className:'clip'},...parts));
-  panel.inert=true;
-  const li=el('li',{className:'rv'},b,panel);
-  b.onclick=()=>{
-    const was=li.classList.contains('open');openProject(was?-1:i);
-    if(!was)setTimeout(()=>li.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'}),calm?0:520);
-  };
-  worksEl.append(li);
+      ...((p.site||'').trim()?[el('a',{className:'btn solid',href:p.site.trim(),target:'_blank',rel:'noopener'},'visit website ↗')]:[])
+    )
+  );
+
+  worksEl.append(el('li',{className:'rv pcard'},media,info));
 });
 
 const iconKeys=['all','fe','be','lang','tools','office'];

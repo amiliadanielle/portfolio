@@ -462,3 +462,40 @@ body.lite{--shift:.9s cubic-bezier(.37,0,.63,1)}
 #contact .line:hover{background:var(--fg);color:var(--bg);border-color:var(--fg);transform:translateY(-3px)}
 #contact .line .copy:hover{background:var(--bg);color:var(--fg);border-color:var(--bg)}
 @media(max-width:480px){#contact .line{grid-template-columns:minmax(0,1fr);padding:16px 18px}#contact .line .copy{justify-self:start;margin-top:6px}}
+
+/* ===== Selected works redesign: first screenshot + details for every project ===== */
+#work .head{margin-bottom:clamp(28px,4vw,56px)}
+.works{display:grid;gap:clamp(56px,8vw,120px);border:0}
+.works li.pcard{border:0}
+
+.pcard{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.pcard:nth-child(even) .pmedia{order:2}
+
+.pmedia{display:grid;gap:16px;min-width:0}
+.pshow{display:grid;justify-items:center;align-items:center;min-width:0}
+.pshow .shotfig{width:100%}
+.pshow .shotfig.app{width:min(240px,70%)}
+.pshow .shotfig figcaption{display:none}
+.pshow .frame{box-shadow:0 28px 44px -26px rgba(0,0,0,.6)}
+.pshow .shotfig{animation:swap .4s ease}
+
+/* neutralise the old accordion button styles for buttons inside cards */
+.works .pcard .shotbtn{display:block;width:100%;padding:0;grid-template-columns:none;color:inherit}
+.works .pcard .shotbtn:hover{color:inherit}
+
+.pthumbs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.works .pcard .pthumb{display:inline-block;width:auto;grid-template-columns:none;padding:7px 16px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--fg);font-family:var(--mono);font-size:.72rem;text-transform:lowercase;cursor:pointer;transition:background .2s,color .2s}
+.works .pcard .pthumb:hover{color:var(--fg);background:var(--soft)}
+.works .pcard .pthumb[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+
+.pinfo{display:grid;gap:18px;align-content:center;justify-items:start;min-width:0}
+.pnum{color:var(--muted);font-size:.75rem;white-space:pre}
+.pname{margin:0;font-weight:400;text-transform:lowercase;font-size:clamp(2.2rem,5vw,4.6rem);line-height:.95;letter-spacing:0}
+.pinfo .ptext{max-width:52ch}
+.pnote{margin:0;color:var(--muted);font-size:.74rem;text-transform:none;line-height:1.5;max-width:52ch}
+.pinfo .stackinfo{margin:0;width:100%}
+
+@media(max-width:800px){
+  .pcard{grid-template-columns:minmax(0,1fr)}
+  .pcard:nth-child(even) .pmedia{order:0}
+}
