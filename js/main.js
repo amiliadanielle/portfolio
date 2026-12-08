@@ -89,8 +89,8 @@ const certs=[
   const box=document.createElement('div');
   box.setAttribute('role','status');
   box.setAttribute('aria-label','Loading');
-  /* uses your site's variables; sits under the nav (z 50) and the static effect (z 3) */
-  box.style.cssText="position:fixed;inset:0;z-index:2;display:flex;align-items:center;justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 58px) 20px 0 max(20px,9vw);background:#F4F4F0;color:#0A0A09;font:400 clamp(4rem,10vw,9rem)/1 var(--sans);font-variant-numeric:tabular-nums;transition:transform 1.1s cubic-bezier(.77,0,.18,1)";
+  /* uses your site's variables; covers the whole screen, including the nav (z 50) */
+  box.style.cssText="position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:flex-start;padding:0 20px 0 max(20px,9vw);background:#F4F4F0;color:#0A0A09;font:400 clamp(4rem,10vw,9rem)/1 var(--sans);font-variant-numeric:tabular-nums;transition:transform 1.1s cubic-bezier(.77,0,.18,1)";
   const num=document.createElement('span'),pct=document.createElement('span'),wrap=document.createElement('div');
   num.textContent='00';
   pct.textContent='%';
@@ -103,7 +103,7 @@ const certs=[
   /* black layer behind the white one, so the slide-up is easy to see */
   const trail=document.createElement('div');
   trail.setAttribute('aria-hidden','true');
-  trail.style.cssText="position:fixed;inset:0;z-index:2;background:#0A0A09;transition:transform 1.1s cubic-bezier(.77,0,.18,1) .22s";
+  trail.style.cssText="position:fixed;inset:0;z-index:100;background:#0A0A09;transition:transform 1.1s cubic-bezier(.77,0,.18,1) .22s";
   document.body.append(trail,box);
 
   const dur=calm?1:1600,t0=performance.now();
