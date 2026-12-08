@@ -81,13 +81,46 @@ const certs=[
  cert('CCNA: Introduction to Networks','November 21, 2024','Cisco')
 ];
 
-const pre=$('#pre'),cnt=$('#cnt'),t0=performance.now(),dur=calm?1:1600;
-(function tick(t){
-  const k=clamp((t-t0)/dur);
-  cnt.textContent=String(Math.round(100*(1-Math.pow(1-k,2)))).padStart(2,'0');
-  if(k<1)requestAnimationFrame(tick);
-  else setTimeout(()=>{pre.classList.add('done');document.body.classList.add('go')},250);
-})(t0);
+/* ===== Loading page: number only, matched to the site ===== */
+(()=>{
+  const old=document.getElementById('pre');
+  if(old)old.remove();
+
+  const box=document.createElement('div');
+  box.setAttribute('role','status');
+  box.setAttribute('aria-label','Loading');
+  /* uses your site's variables; sits under the nav (z 50) and the static effect (z 3) */
+  box.style.cssText="position:fixed;inset:0;z-index:2;display:flex;align-items:center;justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + 58px) 20px 0 max(20px,9vw);background:#F4F4F0;color:#0A0A09;font:400 clamp(4rem,10vw,9rem)/1 var(--sans);font-variant-numeric:tabular-nums;transition:transform 1.1s cubic-bezier(.77,0,.18,1)";
+  const num=document.createElement('span'),pct=document.createElement('span'),wrap=document.createElement('div');
+  num.textContent='00';
+  pct.textContent='%';
+  pct.style.cssText='font-size:.3em;margin-left:.2em';
+  const label=document.createElement('div');
+  label.textContent='loading...';
+  label.style.cssText='font-size:11px;line-height:1;margin-bottom:28px;color:#6B6B66';
+  wrap.append(label,num,pct);
+  box.append(wrap);
+  /* black layer behind the white one, so the slide-up is easy to see */
+  const trail=document.createElement('div');
+  trail.setAttribute('aria-hidden','true');
+  trail.style.cssText="position:fixed;inset:0;z-index:2;background:#0A0A09;transition:transform 1.1s cubic-bezier(.77,0,.18,1) .22s";
+  document.body.append(trail,box);
+
+  const dur=calm?1:1600,t0=performance.now();
+  (function tick(now){
+    const k=Math.max(0,Math.min(1,(now-t0)/dur));
+    num.textContent=String(Math.round(100*(1-Math.pow(1-k,2)))).padStart(2,'0');
+    if(k<1)return requestAnimationFrame(tick);
+    setTimeout(()=>{
+      [box,trail].forEach(n=>{
+        n.style.transform='translateY(-101%)';
+        n.style.pointerEvents='none';
+      });
+      setTimeout(()=>document.body.classList.add('go'),600); /* landing animates in as it is uncovered */
+      setTimeout(()=>{box.remove();trail.remove()},1400);
+    },250);
+  })(t0);
+})();
 
 $$('[data-split]').forEach(h=>{
   const t=h.textContent;h.textContent='';
