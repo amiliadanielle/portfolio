@@ -92,73 +92,12 @@
       <div class="moddetail" id="modDetail" aria-live="polite"></div>
     </div>
   </div>
-
-  <div class="demo rv" id="billing">
-    <div class="demo-head">
-      <span class="mono">try it · water billing</span>
-      <h3>log &amp; distribute</h3>
-      <p>The admin enters the Maynilad mother-meter bill and each floor's submeter readings. DormEase computes each floor's consumption and splits the charge among its tenants. Edit the numbers below.</p>
-    </div>
-    <div class="bill">
-      <div class="bill-in">
-        <label><span class="mono">maynilad · total m³</span><input type="number" id="mM3" value="120" min="1"></label>
-        <label><span class="mono">maynilad · amount due (₱)</span><input type="number" id="mAmt" value="9600" min="0"></label>
-      </div>
-      <div class="tbl-wrap"><table class="bill-t">
-        <thead><tr><th>floor</th><th>previous</th><th>current</th><th>tenants</th><th>used m³</th><th>floor bill</th><th>per tenant</th></tr></thead>
-        <tbody id="billRows"></tbody>
-      </table></div>
-      <p class="mono note" id="billRate"></p>
-    </div>
-    <p class="fine">Simplified demo for illustration. The production module also accounts for each room's share and occupants, carries forward unpaid balances, and tracks paid, unpaid, pending and rejected payments.</p>
-  </div>
 </section>
 
 <!-- ============ NLP ============ -->
 <section id="nlp" class="cs-sec">
   <div class="head"><h2>rule-based nlp</h2><p class="sub">voice or typed reports, classified by type and urgency</p></div>
   <p class="cs-body rv">Tenants can describe a maintenance issue or emergency by voice (Expo Speech Recognition) or text, in English, Tagalog or Taglish. A keyword pipeline assigns a category and a priority. Anything it can't classify is tagged Unknown and sent to a Pending tab, where the admin can train a new keyword. The built-in set includes 148 maintenance rules, and built-in rules take precedence over trained ones.</p>
-
-  <ol class="pipe rv" id="pipe">
-    <li data-s="0"><b>01</b>input capture</li>
-    <li data-s="1"><b>02</b>speech-to-text</li>
-    <li data-s="2"><b>03</b>preprocessing</li>
-    <li data-s="3"><b>04</b>keyword detection</li>
-    <li data-s="4"><b>05</b>classification</li>
-    <li data-s="5"><b>06</b>priority detection</li>
-    <li data-s="6"><b>07</b>storage</li>
-  </ol>
-
-  <div class="demo rv">
-    <div class="demo-head">
-      <span class="mono">try it · report classifier</span>
-      <h3>describe a problem</h3>
-      <p>Type a report in English, Tagalog or Taglish. This runs a small sample of keyword rules in your browser, so you can see how the pipeline behaves.</p>
-    </div>
-    <div class="clf">
-      <div class="clf-mode mono" role="radiogroup" aria-label="Report type">
-        <button type="button" role="radio" aria-checked="true" data-mode="maintenance">maintenance</button>
-        <button type="button" role="radio" aria-checked="false" data-mode="emergency">emergency</button>
-      </div>
-      <div class="clf-input">
-        <input type="text" id="clfText" placeholder="e.g. may tulo yung gripo sa CR" autocomplete="off">
-        <button class="btn solid" type="button" id="clfGo">classify</button>
-      </div>
-      <div class="chips" id="clfSamples"></div>
-      <div class="clf-out" id="clfOut" aria-live="polite"></div>
-      <div class="train" id="trainBox" hidden>
-        <p class="mono">pending · train a keyword</p>
-        <div class="train-row">
-          <select id="trainWord" aria-label="Keyword to train"></select>
-          <span>→</span>
-          <select id="trainCat" aria-label="Category"></select>
-          <button class="btn sm" type="button" id="trainGo">add keyword</button>
-        </div>
-        <ul class="trained mono" id="trainedList"></ul>
-      </div>
-    </div>
-    <p class="fine">Sample keyword rules for demonstration only, not the production rule set.</p>
-  </div>
 
   <h3 class="cs-h3 rv">speech recognition accuracy</h3>
   <p class="cs-body rv">30 test phrases per condition: 10 English, 10 Tagalog, 10 Taglish. English stayed at 100% throughout. Taglish was the most affected by fast speech and loud noise.</p>
